@@ -18,7 +18,8 @@ NSArray <MLFormat *> *filteredAlot(NSArray <MLFormat *> *sth) {
 }
 
 %hook YTHotConfig
-- (BOOL)iosPlayerClientSharedConfigDisableServerDrivenAbr { return YES; }
+// Server-driven ABR is left on: forcing iosPlayerClientSharedConfigDisableServerDrivenAbr to YES leaves the player
+// with no selectable formats on recent YouTube versions ("Something went wrong", tested on 21.47.6).
 - (BOOL)iosPlayerClientSharedConfigPostponeCabrPreferredFormatFiltering { return YES; }
 %end
 
