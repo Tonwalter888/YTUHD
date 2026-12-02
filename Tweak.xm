@@ -142,7 +142,8 @@ static void hookFormatsBase(YTIHamplayerConfig *config) {
 %end
 
 %hook YTHotConfig
-- (BOOL)iosPlayerClientSharedConfigDisableServerDrivenAbr { return YES; }
+// Server-driven ABR is left on: forcing iosPlayerClientSharedConfigDisableServerDrivenAbr to YES leaves the player
+// with no selectable formats on recent YouTube versions ("Something went wrong", tested on 21.47.6).
 - (BOOL)iosPlayerClientSharedConfigPostponeCabrPreferredFormatFiltering { return YES; }
 - (BOOL)iosPlayerClientSharedConfigHamplayerPrepareVideoDecoderForAvsbdl { return YES; }
 - (BOOL)iosPlayerClientSharedConfigHamplayerAlwaysEnqueueDecodedSampleBuffersToAvsbdl { return YES; }
